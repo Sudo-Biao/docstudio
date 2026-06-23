@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docstudio"
+version = "0.2.0"
+description = "Bidirectional, Markdown-centric document conversion: reverse (X->Markdown) like markitdown, plus high-fidelity forward export (Markdown->PDF/Word/LaTeX/EPUB/Excel) and optional VLM image recognition."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "biaoli", email = "biaoli@swufe.edu.cn" }]
+keywords = ["markdown", "pdf", "docx", "latex", "epub", "conversion",
+            "markitdown", "ocr", "vlm", "document"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Office/Business",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "markdown>=3.5",
+    "markdownify>=0.11",
+]
+
+[project.optional-dependencies]
+office = ["mammoth", "python-pptx", "openpyxl", "ebooklib", "python-docx"]
+pdf = ["pdfminer.six", "pypdf"]
+ocr = ["PyMuPDF", "pytesseract", "Pillow"]
+llm = ["requests"]
+markitdown = ["markitdown[all]"]
+pdf-weasy = ["weasyprint"]
+pdf-chrome = ["playwright"]
+all = [
+    "mammoth", "python-pptx", "openpyxl", "ebooklib", "python-docx",
+    "pdfminer.six", "pypdf", "PyMuPDF", "pytesseract", "Pillow", "requests",
+    "markitdown[all]",
+]
+
+[project.urls]
+Homepage = "https://github.com/YOURNAME/docstudio"
+Repository = "https://github.com/YOURNAME/docstudio"
+Issues = "https://github.com/YOURNAME/docstudio/issues"
+
+[project.scripts]
+docstudio = "docstudio.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["docstudio"]
+
+[tool.hatch.build.targets.sdist]
+include = ["docstudio", "README.md", "LICENSE", "pyproject.toml"]
