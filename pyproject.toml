@@ -45,9 +45,9 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/YOURNAME/docstudio"
-Repository = "https://github.com/YOURNAME/docstudio"
-Issues = "https://github.com/YOURNAME/docstudio/issues"
+Homepage = "https://github.com/Sudo-Biao/docstudio"
+Repository = "https://github.com/Sudo-Biao/docstudio"
+Issues = "https://github.com/Sudo-Biao/docstudio/issues"
 
 [project.scripts]
 docstudio = "docstudio.cli:main"
